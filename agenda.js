@@ -30,8 +30,8 @@ const troca = (h, marca, novo) => { const a = '<!--' + marca + '-->', b = '<!--/
 // preenche a pagina com o que ja esta no ar
 function monta(arq, h, L) {
   if (arq === '/index.html') {
-    // os 3 mais novos; enquanto nao ha 3, os guias completam a fileira
-    return troca(h, 'novos', (velho) => { const guias = velho.match(/<a class="card guia"[\s\S]*?<\/a>/g) || []; return '\n    ' + [...L.slice(0, 3).map((p, i) => card(p, i, '')), ...guias].slice(0, 3).join('\n    ') + '\n  '; });
+    // os 6 mais novos; enquanto nao ha 6, os guias completam. o resto o feed busca sozinho
+    return troca(h, 'novos', (velho) => { const guias = velho.match(/<a class="card guia"[\s\S]*?<\/a>/g) || []; return '\n    ' + [...L.slice(0, 6).map((p, i) => card(p, i, '')), ...guias].slice(0, 6).join('\n    ') + '\n  '; });
   }
   if (arq === '/blog.html') {
     const cats = [...new Set(L.map((p) => p.c))];
